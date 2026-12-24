@@ -1,0 +1,24 @@
+{"no": 1, "en": "Many voters stayed at home.", "tr": "Seçmenlerin çoğunluğu evde kaldı.", "etiket": "kusurlu", "beklenen": "many-cogu"}
+{"no": 2, "en": "Several witnesses changed their statements.", "tr": "Pek çok tanık ifadesini değiştirdi.", "etiket": "kusurlu", "beklenen": "several-bircok"}
+{"no": 3, "en": "The ferry was nearly two hours late.", "tr": "Vapur iki saat civarında gecikti.", "etiket": "kusurlu", "beklenen": "nearly-yaklasik"}
+{"no": 4, "en": "The speech was barely audible from the back rows.", "tr": "Konuşma arka sıralardan neredeyse hiç duyulmuyordu.", "etiket": "temiz", "beklenen": null}
+{"no": 5, "en": "The soup was barely warm.", "tr": "Çorba zar zor ılıktı.", "etiket": "kusurlu", "beklenen": "barely-guclukle"}
+{"no": 6, "en": "The new route is more likely to flood.", "tr": "Yeni güzergâhı su basması kuvvetle muhtemeldir.", "etiket": "kusurlu", "beklenen": "likely-siskin"}
+{"no": 7, "en": "Perhaps the clerk misread the date.", "tr": "Belki de kâtip tarihi yanlış okumuştu.", "etiket": "temiz", "beklenen": null}
+{"no": 8, "en": "It is unlikely that the painter saw the city.", "tr": "Ressam kenti görmemiştir.", "etiket": "kusurlu", "beklenen": "unlikely-kesin"}
+{"no": 9, "en": "The garden was not exactly tidy.", "tr": "Bahçe pek de düzenli sayılmazdı.", "etiket": "temiz", "beklenen": null}
+{"no": 10, "en": "The price rose dramatically in March.", "tr": "Fiyat martta çarpıcı biçimde yükseldi.", "etiket": "kusurlu", "beklenen": "dramatically-dramatik"}
+{"no": 11, "en": "The view from the tower is stunning.", "tr": "Kuleden görünen manzara çarpıcı.", "etiket": "temiz", "beklenen": null}
+{"no": 12, "en": "The ministry tried to shape the narrative before the vote.", "tr": "Bakanlık oylamadan önce anlatıyı şekillendirmeye çalıştı.", "etiket": "kusurlu", "beklenen": "narrative-anlati"}
+{"no": 13, "en": "The factory runs at full capacity.", "tr": "Fabrika tam kapasiteyle çalışıyor.", "etiket": "temiz", "beklenen": null}
+{"no": 14, "en": "He has little capacity for self-criticism.", "tr": "Öz eleştiri kapasitesi düşüktür.", "etiket": "kusurlu", "beklenen": "capacity-kapasite"}
+{"no": 15, "en": "The tower was the architect's signature achievement.", "tr": "Kule, mimarın imza başarısıydı.", "etiket": "kusurlu", "beklenen": "signature-imza"}
+{"no": 16, "en": "Contemporary letters mention a second fire.", "tr": "Çağdaş mektuplar ikinci bir yangından söz eder.", "etiket": "kusurlu", "beklenen": "contemporary-cagdas"}
+{"no": 17, "en": "The gallery opened a contemporary wing.", "tr": "Galeri bir çağdaş sanat bölümü açtı.", "etiket": "temiz", "beklenen": null}
+{"no": 18, "en": "The candidate privately doubted the figures.", "tr": "Aday, rakamlardan özel olarak kuşku duyuyordu.", "etiket": "kusurlu", "beklenen": "privately-ozel-olarak"}
+{"no": 19, "en": "The nurses met the inspectors. The hospital had invited them a week earlier to check the wards.", "tr": "Hemşireler müfettişlerle görüştü. Hastane, koğuşları denetlemeleri için bir hafta önce müfettişleri çağırmıştı.", "etiket": "temiz", "beklenen": null}
+{"no": 20, "en": "The engineers conducted an inspection of the dam.", "tr": "Mühendisler barajın incelenmesini gerçekleştirdi.", "etiket": "kusurlu", "beklenen": "bos-fiil-gerceklestirmek"}
+{"no": 21, "en": "The island has two harbours.", "tr": "Adanın iki limanı var.", "etiket": "temiz", "beklenen": null}
+{"no": 22, "en": "The mayor waited, and waited again.", "tr": "Belediye başkanı bekledi, yine bekledi.", "etiket": "temiz", "beklenen": null}
+{"no": 23, "en": "The bill probably passed at night and surprised the press.", "tr": "Tasarı muhtemelen gece geçti. Bu, basını şaşırttı.", "etiket": "kusurlu", "beklenen": "bolunen-cumlede-olasilik"}
+{"no": 24, "en": "The same dynamic appeared in the second trial.", "tr": "Aynı dinamik ikinci duruşmada da ortaya çıktı.", "etiket": "temiz", "beklenen": null}

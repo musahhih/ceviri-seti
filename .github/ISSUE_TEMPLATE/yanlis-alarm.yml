@@ -1,0 +1,32 @@
+name: Yanlış alarm
+description: Bir kalıp doğru bir çeviriye takılıyorsa bildirin
+title: "[yanlış alarm] "
+labels: ["yanlış alarm"]
+body:
+  - type: input
+    id: kalip
+    attributes:
+      label: Kalıbın kimliği
+      placeholder: strikingly-carpici
+    validations:
+      required: true
+  - type: textarea
+    id: ornek
+    attributes:
+      label: Kalıbın takıldığı doğru çeviri
+      description: Aynı durumu gösteren, sizin yazdığınız kısa bir İngilizce ve Türkçe örnek.
+    validations:
+      required: true
+  - type: textarea
+    id: neden
+    attributes:
+      label: Neden doğru?
+  - type: checkboxes
+    id: onay
+    attributes:
+      label: Onay
+      options:
+        - label: Örneği kendim yazdım, bir çeviriden ya da kaynağından almadım.
+          required: true
+        - label: Katkımın CC BY 4.0 ile yayımlanmasını kabul ediyorum.
+          required: true

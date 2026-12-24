@@ -1,0 +1,54 @@
+name: Kalıp öner
+description: Yeni bir hata kalıbı ya da var olan kalıplar için kabul ve ret sayıları gönderin
+title: "[kalıp] "
+labels: ["kalıp"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Kitaptan cümle göndermeyin. Örnekleri bu form için siz yazın.
+        Yalnız sayı gönderiyorsanız örnek alanlarını boş bırakabilirsiniz.
+  - type: input
+    id: en
+    attributes:
+      label: İngilizce örnek
+      placeholder: The two reports are strikingly similar in tone.
+  - type: input
+    id: kotu
+    attributes:
+      label: Kötü çeviri
+  - type: input
+    id: iyi
+    attributes:
+      label: İyi çeviri
+  - type: textarea
+    id: gerekce
+    attributes:
+      label: Neden sorun, başka cümlede hangi ilke uygulanmalı?
+  - type: textarea
+    id: dokunma
+    attributes:
+      label: Benzer görünen ama doğru olan bir örnek
+      description: Kalıbın nerede susması gerektiğini gösterir.
+  - type: input
+    id: alan
+    attributes:
+      label: Alan
+      description: Yalnız belli bir alanda geçerliyse yazın (hukuk, tıp, tarih, edebiyat).
+  - type: textarea
+    id: veri
+    attributes:
+      label: Becerinin hazırladığı satırlar
+      description: kalip-kaydi becerisinin yeni kalıp satırı ve "paylas" çıktısı. Yoksa boş bırakın.
+      render: json
+  - type: checkboxes
+    id: onay
+    attributes:
+      label: Onay
+      options:
+        - label: Örnekleri kendim yazdım, hiçbiri bir çeviriden, kaynağından ya da sözlükten alınmadı.
+          required: true
+        - label: Kitap, yayınevi ve kişi adı yazmadım.
+          required: true
+        - label: Katkımın CC BY 4.0 ile yayımlanmasını kabul ediyorum.
+          required: true

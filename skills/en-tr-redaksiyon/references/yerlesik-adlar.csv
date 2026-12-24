@@ -1,0 +1,82 @@
+baglam,kaynak,harfi,karsilik,not
+genel,white sheep,(?:beyaz|ak) koyun,Akkoyunlular,Hanedan adıysa
+genel,black sheep,(?:siyah|kara) koyun,Karakoyunlular,Hanedan adıysa. Deyimse yüz karası
+genel,golden horde,altın (?:sürü|hord|kalabalık),Altın Orda,
+genel,mughals?,mughal|mogol\w*,Babürlüler,Moğol ile karıştırılmaz
+genel,tamerlane,tamerlan|topal timur,Timur,
+genel,mamluks?,mamluk,Memlükler,
+genel,almohads?,almohad,Muvahhidler,
+genel,almoravids?,almoravid,Murabıtlar,
+genel,fatimids?,fatimid,Fatımiler,
+genel,abbasids?,abbasid,Abbasiler,
+genel,umayyads?,umayyad,Emeviler,
+genel,safavids?,safavid,Safeviler,
+genel,seljuqs?|seljuks?,seljuk|seljuq,Selçuklular,
+genel,saladin,saladin,Selahaddin Eyyubi,
+genel,averroes,averroes,İbn Rüşd,Latin geleneğini anlatan metinde iki ad birlikte verilebilir
+genel,avicenna,avicenna,İbn Sina,Latin geleneğini anlatan metinde iki ad birlikte verilebilir
+genel,alhazen,alhazen,İbnü'l-Heysem,
+genel,algazel,algazel,Gazzali,
+genel,hundred years['’]? war,yüz yıllık savaş,Yüzyıl Savaşları,
+genel,thirty years['’]? war,otuz yıllık savaş,Otuz Yıl Savaşları,
+genel,wars? of the roses,güller\w* savaş,Güller Savaşı; Çifte Gül Savaşı,Kitap içinde birini seç
+genel,holy roman empire,kutsal romen,Kutsal Roma Cermen İmparatorluğu,Kutsal Roma İmparatorluğu da kullanılır
+genel,warring states,savaşan eyalet,Savaşan Devletler,
+genel,great depression,büyük depresyon,Büyük Buhran,
+genel,league of nations,uluslar ligi|milletler ligi,Milletler Cemiyeti,
+genel,central powers,merkezî? güçler,İttifak Devletleri,Birinci Dünya Savaşı
+genel,triple entente,üçlü antant,İtilaf Devletleri; Üçlü İtilaf,
+genel,supreme court,en yüksek mahkeme|üstün mahkeme,Yüksek Mahkeme,ABD için. Başka ülkede kurumun kendi adına bak
+genel,house of lords,lordlar evi,Lordlar Kamarası,
+genel,house of commons,avam evi|halk evi,Avam Kamarası,
+genel,vienna,vienna,Viyana,
+genel,venice,venice,Venedik,
+genel,munich,munich,Münih,
+genel,cologne,cologne,Köln,Koku değilse
+genel,genoa,genoa,Cenova,
+genel,crete,crete,Girit,
+genel,rhodes,rhodes,Rodos,Kişi soyadı değilse
+genel,lesbos,lesbos,Midilli,Antik bağlamda Lesbos kalabilir
+genel,chios,chios,Sakız,Antik bağlamda Khios kullanılabilir
+genel,aleppo,aleppo,Halep,
+genel,damascus,damascus,Şam,
+genel,cairo,cairo,Kahire,
+genel,alexandria,alexandria,İskenderiye,Mısır'daki kentse
+genel,jerusalem,jerusalem,Kudüs,
+genel,mecca,mecca,Mekke,
+genel,samarkand,samarkand,Semerkant,
+genel,bukhara,bukhara,Buhara,
+genel,thessaloni(?:ki|ca)|salonica,thessalonik|salonica,Selanik,Antik bağlam ayrıdır
+genel,smyrna,smyrna,İzmir,Antik bağlamda Smyrna kalabilir
+genel,adrianople,adrianople,Edirne,Roma döneminde Hadrianopolis
+genel,trebizond,trebizond,Trabzon,
+osmanli,sublime porte,yüce kapı|ulu kapı,Babıali,
+osmanli,grand vizier,büyük vezir,sadrazam,Osmanlı dışında vezir
+osmanli,janissar(?:y|ies),janis?sar,yeniçeri,
+osmanli,imperial council,imparatorluk (?:konsey|kurul),Divan-ı Hümayun,Osmanlı değilse sorma
+osmanli,suleiman the magnificent,muhteşem süleyman,Kanuni Sultan Süleyman,Batı'daki algıyı anlatan metinde harfî ad kalabilir
+osmanli,selim the grim,(?:sert|acımasız|gaddar|korkunç) selim,Yavuz Sultan Selim,
+osmanli,mehm[ea][dt] the conqueror,fetihçi|fetheden,Fatih Sultan Mehmet,
+osmanli,bayezid the thunderbolt,şimşek,Yıldırım Bayezid,
+osmanli,young turks,genç türkler,Jön Türkler,
+osmanli,young ottomans,genç osmanlılar,Yeni Osmanlılar,
+osmanli,committee of union and progress,birlik ve ilerleme,İttihat ve Terakki Cemiyeti,
+osmanli,reform edict,reform ferman,Islahat Fermanı,
+osmanli,constitutional (?:era|period),anayasal dönem,Meşrutiyet,Osmanlı değilse sorma
+osmanli,(?:treaty|peace) of karlowitz,karlowitz,Karlofça Antlaşması,
+osmanli,(?:treaty|peace) of passarowitz,passarowitz,Pasarofça Antlaşması,
+osmanli,(?:treaty|peace) of san stefano,san stefano,Ayastefanos Antlaşması,
+osmanli,battle of lepanto,lepanto,İnebahtı Deniz Savaşı,Avrupa resmi ve edebiyatında Lepanto geçebilir
+osmanli,battle of nicopolis,nicopolis|nikopolis,Niğbolu Savaşı,
+islam,companions of the prophet|the companions,yoldaşlar|arkadaşları,sahabe,
+islam,rightly[- ]guided caliphs,doğru yol\w* halife,Hulefa-yi Raşidin; Raşit Halifeler,
+islam,people of the book,kitap halkı|kitabın insanları,Ehlikitap,
+islam,commander of the faithful,(?:müminlerin|inananların) komutan,emirü'l-müminin,
+islam,prophetic traditions?,(?:peygamber|nebevi) gelene,hadis,
+islam,consensus,konsensüs|uzlaşı,icma,Yalnız fıkıh terimiyse
+islam,analog(?:y|ical reasoning),analoji|benzetme,kıyas,Yalnız fıkıh ya da mantık terimiyse
+islam,jurists?,hukukçu,fakih,Klasik dönem fıkhıysa
+islam,(?:pious|religious|charitable) endowments?,hayır (?:fonu|bağışı)|dinî bağış,vakıf,
+islam,farewell pilgrimage,elveda,Veda Haccı,
+islam,friday sermon,cuma vaaz,hutbe,
+islam,hidden imam,gizli imam,Gaip İmam,

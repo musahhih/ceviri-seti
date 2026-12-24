@@ -1,0 +1,74 @@
+durum,kaynak,harfi,karsilik,not
+sor,at the end of the day,günün sonunda,sonuçta; eninde sonunda,Zaman bildiriyorsa doğrudur
+sor,the ball is in (?:your|their|his|her|our) court,top (?:artık )?(?:sende|sizde|onlarda|onda|bizde|\w+ sahasında),karar onlarda; sıra onlarda,
+sor,"(?:throw|threw|thrown)(?: \w+){0,3} under the bus",otobüsün altına,harcamak; feda etmek,
+sor,low[- ]hanging fruit,alçak\w*(?: \w+)? meyve,en kolay kazanım,
+sor,elephant in the room,oda\w*(?: içindeki)? fil\b,herkesin bilip konuşmadığı sorun,
+sor,skeletons? in the (?:closet|cupboard),dola\w+ iskelet,gizlenen sır; kirli çamaşır,
+sor,red tape,kırmızı (?:bant|şerit),bürokrasi; kırtasiyecilik,Gerçek bir bant değilse
+sor,cold feet,soğuk ayak,son anda cayma; tereddüt,
+sor,on the same page,aynı sayfada,hemfikir,Gerçek bir sayfa değilse
+sor,silver bullet,gümüş (?:kurşun|mermi),kesin çözüm; sihirli değnek,
+sor,wake-?up call,uyandırma (?:çağrısı|servisi|alarmı),uyarı; ders,Otel bağlamında doğru olabilir
+sor,game[- ]changer,oyun değiştirici,dengeleri değiştiren,
+sor,smoking gun,tüten silah,kesin kanıt,
+sor,(?:bite|bit|bitten|biting) the bullet,kurşun\w* ısır,dişini sıkmak,
+sor,rule of thumb,baş ?parmak kural,pratik kural,
+sor,(?:hit|hitting) the ground running,koşarak (?:başla|in),işe hızla başlamak,
+sor,writing (?:was |is )?on the wall,duvar\w* yazı,sonun belli olması,Gerçek bir duvar yazısı değilse
+sor,connect(?:ed|ing)? the dots,nokta\w* birleştir,parçaları birleştirmek; bağlantıyı kurmak,
+sor,outside the box,kutunun dışında,alışılmışın dışında,
+sor,(?:wear|wore|wearing) (?:many|two|several|different) hats,şapka\w* (?:giy|tak),birkaç görevi birden yürütmek,
+sor,under the radar,radar\w* altında,dikkat çekmeden,
+sor,blessing in disguise,gizli bir (?:lütuf|nimet)|kılık değiştirmiş,kötü görünüp hayra çıkan,
+sor,cross that bridge,köprü\w* geç,zamanı gelince düşünmek,
+sor,grain of salt,tuz\w* (?:al|ile),ihtiyatla karşılamak,
+sor,cup of tea,çay\w* değil,bana göre değil,
+sor,once in a blue moon,mavi ay,kırk yılda bir,
+sor,(?:spill|spilled|spilt) the beans,fasulye,baklayı ağzından çıkarmak,
+sor,cat out of the bag,kedi\w* (?:torba|çuval|çanta),sırrı ele vermek,
+sor,(?:beat|beating) around the bush,çalı\w* etraf,lafı dolandırmak,
+sor,piece of cake,kek dilimi|bir dilim (?:kek|pasta),çocuk oyuncağı,Gerçek bir pasta değilse
+sor,an arm and a leg,bir kol\w* ve bir bacak,dünyanın parası; ateş pahası,
+sor,nail on the head,çivi\w* (?:tam )?(?:kafa|baş),tam üstüne basmak,
+sor,broke the camel's back,deve\w* (?:bel|sırt),bardağı taşıran son damla,
+sor,insult to injury,yara\w* hakaret,üstüne tuz biber ekmek,
+sor,(?:steal|stole|stolen|stealing)(?: \S+)? thunder,gök ?gürültüsü,birinin başarısını gölgelemek; ilgiyi üstüne çekmek,
+sor,on the bandwagon,bando,kervana katılmak; modaya uymak,Gerçek bir bando değilse
+sor,(?:pull|pulled|pulling) (?:some |a few )?strings,ip\w* çek,araya adam koymak; torpil yapmak,“Pull the strings” ipleri elinde tutmak olabilir
+sor,the extra mile,fazladan (?:bir )?mil,elinden gelenin fazlasını yapmak,
+sor,rocket science,roket bilim,zor iş değil,
+sor,back to the drawing board,çizim masa,başa dönmek,
+sor,(?:test|tested|testing) the waters,su\w* (?:test|yokla),nabız yoklamak,
+sor,in hot water,sıcak su\w*,başı dertte,Gerçek su değilse
+sor,across the board,tahta boyunca|pano boyunca,her alanda; istisnasız,
+sor,level playing field,(?:düz|eşit) oyun alan,eşit koşullar,
+sor,cherry[- ]pick\w*,kiraz,işine geleni seçmek,Gerçek kiraz değilse
+sor,loose cannon,(?:gevşek|başıboş) top,ne yapacağı belli olmayan,
+sor,lame duck,topal ördek,görevi bitmek üzere olan,Siyaset metninde notla kalabilir
+sor,dark horse,kara at\b|siyah at\b,beklenmedik aday,
+sor,the can down the road,teneke|kutuyu yol,sorunu ertelemek,
+sor,slap on the wrist,bile\w+ (?:bir )?(?:şaplak|tokat),göstermelik ceza,
+sor,red herring,kırmızı ringa,dikkat dağıtan yanlış iz,
+sor,straw man,saman adam,çarpıtılmış karşı görüş; korkuluk safsatası,
+sor,(?:storm|tempest) in a tea ?(?:cup|pot),(?:çay fincan|çaydanlık)\w* fırtına,bir bardak suda fırtına,
+sor,at arm's length,kol (?:boyu|mesafe),mesafeli durmak,
+sor,(?:turn|turned|turning) a blind eye,kör (?:bir )?göz,göz yummak,
+sor,out of the woods,orman\w* çık,tehlikeyi atlatmak,Gerçek orman değilse
+sor,track record,iz kayd|parkur kayd,geçmişi; sicili,
+sor,bread and butter,ekmek ve tereyağı,geçim kaynağı,Yiyecek değilse
+sor,(?:at|in) the eleventh hour,on birinci saat,son anda,
+sor,silver lining,gümüş (?:astar|çizgi),teselli; umut veren yan,
+sor,(?:move|moved|moving) the needle,iğne\w* (?:oynat|kıpırdat|hareket),sonucu değiştirmek,
+dokunma,tip of the iceberg,,buzdağının görünen kısmı,Türkçede yerleşik
+dokunma,(?:break|broke|breaking) the ice,,buzları kırmak,Türkçede yerleşik
+dokunma,two birds with one stone,,bir taşla iki kuş,Türkçede yerleşik
+dokunma,(?:burn|burned|burnt|burning) (?:\w+ )?bridges,,köprüleri atmak,Türkçede yerleşik
+dokunma,double[- ]edged sword,,iki ucu keskin bıçak,Türkçede yerleşik
+dokunma,witch[- ]hunt,,cadı avı,Türkçede yerleşik
+dokunma,in the towel,,havlu atmak,Türkçede yerleşik
+dokunma,behind closed doors,,kapalı kapılar ardında,Türkçede yerleşik
+dokunma,the lion's share,,aslan payı,Türkçede yerleşik
+dokunma,paper tiger,,kâğıttan kaplan,Türkçede yerleşik
+dokunma,eggs in one basket,,bütün yumurtaları aynı sepete koymak,Türkçede yerleşik
+dokunma,in the same boat,,aynı gemide,Türkçede yerleşik
