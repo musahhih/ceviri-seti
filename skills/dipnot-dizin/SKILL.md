@@ -4,7 +4,7 @@ description: Çevrilmiş kitapta dipnotları, başlıkları, şekil ve sayfa gö
 license: CC-BY-4.0 (metin), MIT (scripts/)
 compatibility: Betikler için Python 3.9 ya da üstü gerekir, ağ erişimi gerekmez. Dizin sayfalarını doğrulamak için dizgi PDF'inin metni gerekir (örneğin pdftotext ile).
 metadata:
-  version: "0.5.0"
+  version: "0.6.0"
 ---
 
 # Dipnot ve dizin denetimi

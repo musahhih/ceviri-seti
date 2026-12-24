@@ -1,10 +1,10 @@
 # Musahhih: İngilizceden Türkçeye çeviriyi yayına hazırlama seti
 
-Çevrilmiş metni kaynağıyla denetleyip yayına hazırlamak için altı yapay zekâ becerisi, bir hata kalıpları kataloğu ve bir rehber. Kalıpların çoğu, gerçek kitapların yayına hazırlanmasında kabul ve reddedilen düzeltmelerden damıtıldı.
+Çevrilmiş metni kaynağıyla denetleyip yayına hazırlamak için yedi yapay zekâ becerisi, bir hata kalıpları kataloğu ve bir rehber. Kalıpların çoğu, gerçek kitapların yayına hazırlanmasında kabul ve reddedilen düzeltmelerden damıtıldı.
 
-*English: six agent skills (revision, accuracy check, proofreading, footnotes and index, decision log, learning from accepted and rejected edits) for preparing English-to-Turkish translations for publication, and a machine-readable catalogue of 53 recurring English-to-Turkish translation errors, each with an original example, a reason, a check question and, where useful, a "leave it alone" counterexample. The content is in Turkish.*
+*English: seven agent skills (revision, accuracy check, proofreading, punctuation, footnotes and index, decision log, learning from accepted and rejected edits) for preparing English-to-Turkish translations for publication, and a machine-readable catalogue of 53 recurring English-to-Turkish translation errors, each with an original example, a reason, a check question and, where useful, a "leave it alone" counterexample. The content is in Turkish.*
 
-> Sürüm 0.5.0, taslak. Yalnız tashih becerisiyle küçük bir ön deneme yapıldı, bkz. [Sınırlar](#sınırlar).
+> Sürüm 0.6.0, taslak. Yalnız tashih becerisiyle küçük bir ön deneme yapıldı, bkz. [Sınırlar](#sınırlar).
 
 ## İçindekiler
 
@@ -13,6 +13,7 @@
 | [en-tr-redaksiyon](skills/en-tr-redaksiyon/SKILL.md) | Doğru ama çeviri kokan cümleyi kaynağa bakarak yeniden kurar |
 | [en-tr-tashih](skills/en-tr-tashih/SKILL.md) | Son okuma: yanlış anlam, oturmayan eşdizim, çeviri kokusu, yazım |
 | [en-tr-sadakat](skills/en-tr-sadakat/SKILL.md) | Yalnız anlam: atlama, ekleme, sayı, olumsuzluk, kesinlik |
+| [tr-noktalama](skills/tr-noktalama/SKILL.md) | İngilizceden kalan virgül, tırnak, çizgi ve sayı biçimlerini bulur, kuralıyla gösterir |
 | [dipnot-dizin](skills/dipnot-dizin/SKILL.md) | Eksik not, bozuk gönderme, dizin sırası ve sayfa numaraları |
 | [karar-dosyasi](skills/karar-dosyasi/SKILL.md) | Terim ve yazım kararlarını, bölüm durumunu oturumlar arasında taşır |
 | [kalip-kaydi](skills/kalip-kaydi/SKILL.md) | Kabul ve ret kararlarınızdan öğrenir, kişisel kalıp ve paylaşılabilir aday çıkarır |
@@ -81,7 +82,7 @@ Bir sözcük tek başına hata değildir. Bu yüzden katalog sözcük yasaklamaz
 
 ## Sınırlar
 
-- **Yararı kanıtlanmadı.** Tashih dışındaki beş beceri hiç ölçülmedi, yalnız betikleri sınandı. Tashih için 24 cümlelik bir ön deneme var: güçlü bir model 14 kusurdan becerisiz 12-13, beceriyle 14 yakaladı. Set kolay ve katalogla aynı kalıplardan kurulu olduğu için bu yalnız bir ilk işarettir. Ayrıntı [olcum](olcum/README.md) klasöründe.
+- **Yararı kanıtlanmadı.** Tashih dışındaki altı beceri hiç ölçülmedi, yalnız betikleri sınandı. Tashih için 24 cümlelik bir ön deneme var: güçlü bir model 14 kusurdan becerisiz 12-13, beceriyle 14 yakaladı. Set kolay ve katalogla aynı kalıplardan kurulu olduğu için bu yalnız bir ilk işarettir. Ayrıntı [olcum](olcum/README.md) klasöründe.
 - **Her kalıp yapay zekâya özgü değil.** `koken` alanı bunu söyler: `llm` (yapay zekâ çevirisi olduğu kayıtlı metin), `karisik` (yapay zekâ ve insan emeği ayrılamıyor), `insan` (insan çevirisi), `bilinmiyor` (kayıt yok), `derleme` (çalışma kataloğundan, tek bir düzeltmeye bağlanmıyor).
 - **Örnekler yapaydır.** Kitap cümlesi kullanılmadı, hepsi bu set için yazıldı.
 - **Tek editörün kararlarıdır.** Ağırlık kurgu dışı metindedir: tarih, siyaset, düşünce. Edebî çeviride eşik farklı olabilir.

@@ -9,7 +9,7 @@ from pathlib import Path
 
 KOK = Path(__file__).resolve().parent.parent
 for beceri in ("en-tr-tashih", "en-tr-sadakat", "en-tr-redaksiyon", "dipnot-dizin",
-               "kalip-kaydi"):
+               "kalip-kaydi", "tr-noktalama"):
     sys.path.insert(0, str(KOK / "skills" / beceri / "scripts"))
 from degismez_denetle import karsilastir  # noqa: E402
 from deyim_ad_tara import tablo_oku, tara  # noqa: E402
@@ -18,6 +18,7 @@ import not_denetle  # noqa: E402
 import kararlar  # noqa: E402
 from denetle import durum_onerisi  # noqa: E402
 from ipucu_tara import birlestir, katalog_oku, tara as ipucu  # noqa: E402
+import noktalama_tara  # noqa: E402
 from sadakat_adaylari import birim_denetle, denetle  # noqa: E402
 
 # (kaynak, çeviri, beklenen aday değerleri)
@@ -171,6 +172,56 @@ def dongu_sina():
     return hata
 
 
+# Aday vermemesi gerekenler: istisnalar ve doğru kullanımlar
+NOKTALAMA_TEMIZ = [
+    "Bu ekmeği mi, şu çöreği mi istersin?",
+    "Fırın yandı mı, yıkıldı mı, bilen yok.",
+    "Kısa, yassı bir ekmekti.",
+    "Avrupa Birliği’ne satılan un",
+    "— Fırın açık mı?",
+    "Belge 42a, s. xi–xii, 6. ve 18. bölümler",
+    "Saat 09.15’te 1.500 çuval geldi.",
+    "Bkz. https://example.org/a,b?c=1,500 adresi.",
+    "1) Un eleyen çırak",
+    "Defter Kâtip Osman’la Halepliler arasında kaldı.",
+    "Kimi un taşıdı, kimi odun; ocak yine de yanmadı.",
+]
+
+
+def noktalama_sina():
+    """Kural listesindeki her “Yanlış” örneği aday vermeli, “Doğru” örneği hiç vermemeli."""
+    hata, gorulen = [], set()
+    belge = KOK / "skills" / "tr-noktalama" / "references" / "noktalama-kurallari.md"
+    for satir in belge.read_text(encoding="utf-8").splitlines():
+        m = re.match(r"\| `([a-z-]+)` \|", satir)
+        if not m:
+            continue
+        kod, (yanlis, dogru) = m.group(1), [h[1:-1] for h in satir.split("|")[3:5]]
+        gorulen.add(kod)
+        if not yanlis.strip():
+            continue
+        if kod not in [b[0] for b in noktalama_tara.tara(yanlis, genis=True)]:
+            hata.append(f"noktalama: {kod} kendi örneğini bulmadı")
+        if kalan := [b[0] for b in noktalama_tara.tara(dogru, genis=True)]:
+            hata.append(f"noktalama: {kod} doğru örneğinde {kalan}")
+    if gorulen != set(noktalama_tara.KODLAR):
+        hata.append(f"noktalama: belge ile betik kodları farklı: "
+                    f"{sorted(gorulen ^ set(noktalama_tara.KODLAR))}")
+    for metin in NOKTALAMA_TEMIZ:
+        if bulunan := [b[0] for b in noktalama_tara.tara(metin, genis=True)]:
+            hata.append(f"noktalama, yanlış alarm: {metin}: {bulunan}")
+    bicim = [k["isaret"] for k in noktalama_tara.karisik(["Rıza’nın", "Osman'ın", "1914-1918"])]
+    if bicim != ["kesme"]:
+        hata.append(f"noktalama, karışık biçim: {bicim}")
+    with tempfile.TemporaryDirectory() as k:
+        yol = Path(k) / "tr.docx"
+        docx(yol, ["Un, tuz, ve su"], [1])
+        yerler = [(y, b[0]) for y, m in noktalama_tara.oku(str(yol)) for b in noktalama_tara.tara(m)]
+        if yerler != [("dipnot 1", "ve-virgul")]:
+            hata.append(f"noktalama, Word: {yerler}")
+    return hata
+
+
 def main():
     hata = []
     for en, tr, beklenen in SAYI:
@@ -190,7 +241,7 @@ def main():
             hata.append(f"deyim/ad: {en} | {tr}: {tara(en, tr, tablo)}")
     if not tara("a consensus", "uzlaşı", tablo_oku(("islam",))):
         hata.append("deyim/ad: islam bağlamı açılmadı")
-    hata += not_sina() + dizin_sina() + dongu_sina()
+    hata += not_sina() + dizin_sina() + dongu_sina() + noktalama_sina()
 
     for md in KOK.rglob("*.md"):
         metin = md.read_text(encoding="utf-8")
@@ -205,7 +256,8 @@ def main():
     if hata:
         sys.exit("\n".join(hata))
     print(f"{len(SAYI)} sayı, {len(DEGISMEZ)} değişmezlik, {len(DEYIM_AD)} deyim ve ad örneği, "
-          "not, dizin, karar döngüsü ve bağlantılar: sorun yok")
+          f"{len(noktalama_tara.KODLAR)} noktalama kuralı, not, dizin, karar döngüsü ve bağlantılar: "
+          "sorun yok")
 
 
 if __name__ == "__main__":

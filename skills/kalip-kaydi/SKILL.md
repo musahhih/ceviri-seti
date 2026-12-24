@@ -4,7 +4,7 @@ description: Çeviri önerilerine verilen kabul ve ret kararlarını kullanıcı
 license: CC-BY-4.0 (metin), MIT (scripts/)
 compatibility: Betik için Python 3.9 ya da üstü gerekir, ağ erişimi gerekmez.
 metadata:
-  version: "0.5.0"
+  version: "0.6.0"
 ---
 
 # Kalıp kaydı

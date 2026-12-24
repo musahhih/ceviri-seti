@@ -4,7 +4,7 @@ description: İngilizceden Türkçeye çevrilmiş bir metni kaynağıyla karşı
 license: CC-BY-4.0 (metin), MIT (scripts/)
 compatibility: Betik için Python 3.9 ya da üstü gerekir, ağ erişimi gerekmez. Betik çalıştırılamazsa beceri yalnız okuyarak uygulanabilir.
 metadata:
-  version: "0.5.0"
+  version: "0.6.0"
 ---
 
 # İngilizceden Türkçeye çeviride tashih
@@ -33,7 +33,7 @@ Kullanıcı söylemediyse “tam denetim” uygula ve hangisini uyguladığını
 | Tam denetim | Aşağıdaki akışın tamamı | Yeniden çeviri |
 | Uygulama | Onaylanan öneriler dosyaya işlenir, sonra değişmezlik denetimi koşulur | Onaylanmamış değişiklik |
 
-Yalnız anlam denetimi isteniyorsa ve kuruluysa `en-tr-sadakat` becerisini kullan.
+Yalnız anlam denetimi isteniyorsa ve kuruluysa `en-tr-sadakat`, yalnız noktalama isteniyorsa `tr-noktalama` becerisini kullan.
 
 ## Akış
 

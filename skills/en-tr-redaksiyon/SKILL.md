@@ -4,7 +4,7 @@ description: Doğru ama çeviri kokan Türkçe metni İngilizce kaynağına baka
 license: CC-BY-4.0 (metin ve tablolar), MIT (scripts/)
 compatibility: Betik için Python 3.9 ya da üstü gerekir, ağ erişimi gerekmez. Betik çalıştırılamazsa beceri yalnız okuyarak uygulanabilir.
 metadata:
-  version: "0.5.0"
+  version: "0.6.0"
 ---
 
 # İngilizceden Türkçeye çeviride redaksiyon

@@ -18,8 +18,9 @@ Bu rehber çevirmen ve editör içindir. Yapay zekâ bir kitabı kısa sürede �
 | 3. Redaksiyon | Türkçe mi? | [en-tr-redaksiyon](skills/en-tr-redaksiyon/SKILL.md) | Cümle değişikliklerinin onayı |
 | 4. Sadakat | Kaynağın dediğini diyor mu? | [en-tr-sadakat](skills/en-tr-sadakat/SKILL.md) | Bulguların düzeltilmesi |
 | 5. Tashih | Yanlış kaldı mı? | [en-tr-tashih](skills/en-tr-tashih/SKILL.md) | Önerilerin kabulü ya da reddi |
-| 6. Dipnot ve dizin | Not düşmüş mü, sayfalar doğru mu? | [dipnot-dizin](skills/dipnot-dizin/SKILL.md), dizgiden önce ve sonra | Eksik notlar, madde yazımı |
-| 7. Son okuma | Okur nerede takılır? | Siz, mümkünse metni ilk kez gören biri | Baskı onayı |
+| 6. Noktalama | İngilizcenin noktalaması kalmış mı? | [tr-noktalama](skills/tr-noktalama/SKILL.md) | Kesme, çizgi ve tırnak tercihleri |
+| 7. Dipnot ve dizin | Not düşmüş mü, sayfalar doğru mu? | [dipnot-dizin](skills/dipnot-dizin/SKILL.md), dizgiden önce ve sonra | Eksik notlar, madde yazımı |
+| 8. Son okuma | Okur nerede takılır? | Siz, mümkünse metni ilk kez gören biri | Baskı onayı |
 
 Sadakat denetimi redaksiyondan sonra gelir, çünkü cümleyi güzelleştiren düzeltme anlamı da değiştirebilir. Her aşamayı yeni bir oturumda yapın: model kendi yazdığını doğru sayma eğilimindedir.
 

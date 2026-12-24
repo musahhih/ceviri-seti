@@ -4,7 +4,7 @@ description: Türkçe çeviriyi İngilizce kaynağıyla karşılaştırıp yaln�
 license: CC-BY-4.0 (metin), MIT (scripts/)
 compatibility: Betik için Python 3.9 ya da üstü gerekir, ağ erişimi gerekmez. Betik çalıştırılamazsa beceri yalnız okuyarak uygulanabilir.
 metadata:
-  version: "0.5.0"
+  version: "0.6.0"
 ---
 
 # Sadakat denetimi

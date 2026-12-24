@@ -22,6 +22,12 @@ Beceriler kuruluysa bunları olduğu gibi yazabilirsiniz. Kurulu değilse ilgili
 
 > Yalnız sayılara, tarihlere ve olasılık bildiren sözlere bak.
 
+## Noktalama
+
+> Bu bölümün noktalamasını denetle. Önce kural kural kaç aday çıktığını göster.
+
+> Kurum adlarında kesme kullanıyoruz. Onu kapat, geri kalanına bak.
+
 ## Dipnot ve dizin
 
 > Çevirideki dipnotları kaynakla karşılaştır, düşen var mı?
