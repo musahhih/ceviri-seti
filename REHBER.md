@@ -18,7 +18,7 @@ Bu rehber çevirmen ve editör içindir. Yapay zekâ bir kitabı kısa sürede �
 | 3. Redaksiyon | Türkçe mi? | [en-tr-redaksiyon](skills/en-tr-redaksiyon/SKILL.md) | Cümle değişikliklerinin onayı |
 | 4. Sadakat | Kaynağın dediğini diyor mu? | [en-tr-sadakat](skills/en-tr-sadakat/SKILL.md) | Bulguların düzeltilmesi |
 | 5. Tashih | Yanlış kaldı mı? | [en-tr-tashih](skills/en-tr-tashih/SKILL.md) | Önerilerin kabulü ya da reddi |
-| 6. Noktalama | İngilizcenin noktalaması kalmış mı? | [tr-noktalama](skills/tr-noktalama/SKILL.md) | Kesme, çizgi ve tırnak tercihleri |
+| 6. Yazım ve noktalama | Yazım sözlüğe uyuyor mu, İngilizcenin noktalaması kalmış mı? | [tr-yazim](skills/tr-yazim/SKILL.md), [tr-noktalama](skills/tr-noktalama/SKILL.md) | Şapka, kesme, çizgi ve tırnak tercihleri |
 | 7. Dipnot ve dizin | Not düşmüş mü, sayfalar doğru mu? | [dipnot-dizin](skills/dipnot-dizin/SKILL.md), dizgiden önce ve sonra | Eksik notlar, madde yazımı |
 | 8. Son okuma | Okur nerede takılır? | Siz, mümkünse metni ilk kez gören biri | Baskı onayı |
 
@@ -29,7 +29,7 @@ Her aşamada verdiğiniz kabul ve ret kararlarını [kalip-kaydi](skills/kalip-k
 ## İnsana kalan
 
 - Her değişikliğin onayı. Modelin “kesin” dediği de buna dahildir.
-- Özel adların ve terimlerin kaynağından doğrulanması. Model olmayan bir dayanak uydurabilir.
+- Özel adların ve terimlerin kaynağından doğrulanması. Model olmayan bir dayanak uydurabilir. “TDK’ye göre” diyorsa hangi madde başına, hangi gün baktığını sorun.
 - Dizgiden sonra betiğin bulamadığı dizin sayfalarının okunması. Kaynak kitabın dizinindeki sayfa numaraları çeviride geçerli değildir.
 
 ## Yanlış beklentiler

@@ -56,7 +56,7 @@ Tablolardaki kodlar betiğin verdiği kodlardır. “Dokunma” sütunu en az ku
 
 | Kod | Kural | Yanlış | Doğru | Dokunma |
 |---|---|---|---|---|
-| `kurum-kesme` | Kurum, kuruluş ve kurul adına gelen ek kesmesizdir | Tarım Bakanlığı’na yazdı. | Tarım Bakanlığına yazdı. | “Avrupa Birliği’ne”. Kişi unvanı: “Kurum Başkanı’na”. Yayınevi kesme istiyorsa onun kuralı geçerlidir |
+| `kurum-kesme` | Kurum, kuruluş ve kurul adına gelen ek kesmesizdir | Tarım Bakanlığı’na yazdı. | Tarım Bakanlığına yazdı. | “Avrupa Birliği’ne”. Kişi ünvanı: “Kurum Başkanı’na”. Yayınevi kesme istiyorsa onun kuralı geçerlidir |
 | `yapim-kesme` | Özel ada gelen çokluk ve yapım eki kesmesizdir | Halep’li bir tüccar | Halepli bir tüccar | Ekli hâli okunmayan yabancı ad: karar dosyasına bak |
 | `sayi-ek` | Rakama gelen ek kesmeyle ayrılır | 1931de yandı. | 1931’de yandı. | Belge ve yaprak numarası: 42a |
 | `kisaltma-ek` | Büyük harfli kısaltmaya gelen ek kesmeyle ayrılır, okunuşa uyar | TBMMnin kararı | TBMM’nin kararı | |

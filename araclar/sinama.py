@@ -9,7 +9,7 @@ from pathlib import Path
 
 KOK = Path(__file__).resolve().parent.parent
 for beceri in ("en-tr-tashih", "en-tr-sadakat", "en-tr-redaksiyon", "dipnot-dizin",
-               "kalip-kaydi", "tr-noktalama"):
+               "kalip-kaydi", "tr-noktalama", "tr-yazim"):
     sys.path.insert(0, str(KOK / "skills" / beceri / "scripts"))
 from degismez_denetle import karsilastir  # noqa: E402
 from deyim_ad_tara import tablo_oku, tara  # noqa: E402
@@ -20,6 +20,8 @@ from denetle import durum_onerisi  # noqa: E402
 from ipucu_tara import birlestir, katalog_oku, tara as ipucu  # noqa: E402
 import noktalama_tara  # noqa: E402
 from sadakat_adaylari import birim_denetle, denetle  # noqa: E402
+import sozluk_sor  # noqa: E402
+import yazim_tara  # noqa: E402
 
 # (kaynak, çeviri, beklenen aday değerleri)
 SAYI = [
@@ -222,6 +224,56 @@ def noktalama_sina():
     return hata
 
 
+# (metin, beklenen (kod, bulunan biçimler) listesi)
+YAZIM = [
+    ("Bu dinî tören. O da dini savundu.", [("sapka-ikili", ["dinî", "dini"])]),
+    ("İki kurum işbirliği yaptı. Eski iş birliği bitti.",
+     [("bitisik-ikili", ["işbirliği", "iş birliği"])]),
+    ("Bu, yasadışı bir satıştı.", [("birlesik", ["yasadışı"])]),
+    ("Orada herşeyi yaktılar.", [("ayri-yazilir", ["herşeyi"])]),
+    ("Bir klavuzu, iki klavuz.", [("sik-yanlis", ["klavuz", "klavuzu"])]),
+    ("Un depoda kaldı. Bir depo da yandı.", []),
+    ("Ocağı yakmıştı. Sabah varmış.", []),
+    ("Bir köyde Dinî Bey, dini anlattı.", []),
+    ("Adres: https://example.org/klavuz", []),
+]
+
+
+def yazim_sina():
+    """Aday çıkarma ve sözlük yanıtının yorumu. Sözlüğe bağlanmaz, yanıtlar burada kurulur."""
+    hata = []
+    for metin, beklenen in YAZIM:
+        bulunan = [(a["kod"], list(a["bulunan"])) for a in yazim_tara.tara([("1", metin)])]
+        if bulunan != beklenen:
+            hata.append(f"yazım: {metin}: {bulunan}")
+
+    def madde(ad, tur="isim"):
+        return {"madde": ad, "lisan": "", "anlamlarListe": [
+            {"anlam": "deneme", "ozelliklerListe": [{"tam_adi": tur}]}]}
+    yanit = {"dinî": [madde("dinî", "sıfat")], "dükkan": [madde("dükkân")],
+             "makina": [madde("makina") | {"anlamlarListe": [{"anlam": "343 makine"}]}],
+             "ahenkçe": {"error": "Sonuç bulunamadı"}, "bozuk": {"baska": 1}}
+    istenen = []
+
+    def getir(s):
+        istenen.append(s)
+        if s not in yanit:
+            raise OSError("kapalı")
+        return yanit[s]
+
+    def sonuclar(sozcukler, kayit=None):
+        return [k["sonuc"] for k in sozluk_sor.sor(sozcukler, kayit or {}, 0, getir)]
+    if (s := sonuclar(["dinî", "dükkan", "makina", "ahenkçe", "bozuk", "dinî"])) != [
+            "VAR", "FARKLI", "GONDERME", "YOK", "ERISILEMEDI"]:
+        hata.append(f"sözlük: {s}")
+    istenen.clear()
+    kayitli = {"sozcuk": "kasa", "sonuc": "VAR"}
+    if sonuclar(["kasa", "a", "b", "dinî"], {"kasa": kayitli}) != ["VAR"] + ["ERISILEMEDI"] * 3 \
+            or istenen != ["a", "b"]:
+        hata.append(f"sözlük: kayıt ya da durma kuralı çalışmadı: {istenen}")
+    return hata
+
+
 def main():
     hata = []
     for en, tr, beklenen in SAYI:
@@ -241,7 +293,7 @@ def main():
             hata.append(f"deyim/ad: {en} | {tr}: {tara(en, tr, tablo)}")
     if not tara("a consensus", "uzlaşı", tablo_oku(("islam",))):
         hata.append("deyim/ad: islam bağlamı açılmadı")
-    hata += not_sina() + dizin_sina() + dongu_sina() + noktalama_sina()
+    hata += not_sina() + dizin_sina() + dongu_sina() + noktalama_sina() + yazim_sina()
 
     for md in KOK.rglob("*.md"):
         metin = md.read_text(encoding="utf-8")
@@ -256,8 +308,8 @@ def main():
     if hata:
         sys.exit("\n".join(hata))
     print(f"{len(SAYI)} sayı, {len(DEGISMEZ)} değişmezlik, {len(DEYIM_AD)} deyim ve ad örneği, "
-          f"{len(noktalama_tara.KODLAR)} noktalama kuralı, not, dizin, karar döngüsü ve bağlantılar: "
-          "sorun yok")
+          f"{len(noktalama_tara.KODLAR)} noktalama kuralı, {len(YAZIM)} yazım örneği, "
+          "sözlük sorgusu, not, dizin, karar döngüsü ve bağlantılar: sorun yok")
 
 
 if __name__ == "__main__":

@@ -22,6 +22,14 @@ Beceriler kuruluysa bunları olduğu gibi yazabilirsiniz. Kurulu değilse ilgili
 
 > Yalnız sayılara, tarihlere ve olasılık bildiren sözlere bak.
 
+## Yazım ve sözlük
+
+> Bu bölümün yazımını denetle. Kuşkulu sözcükleri TDK’ye sor, bakamadıklarını ayrıca yaz.
+
+> “İş birliği” iki türlü yazılmış. Sözlüğe bak, dayanağıyla söyle.
+
+> “Dinî” ile “dini” geçen yerleri tek tek oku, hangisi sıfat, hangisi değil göster.
+
 ## Noktalama
 
 > Bu bölümün noktalamasını denetle. Önce kural kural kaç aday çıktığını göster.

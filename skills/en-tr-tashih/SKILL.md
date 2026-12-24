@@ -4,7 +4,7 @@ description: İngilizceden Türkçeye çevrilmiş bir metni kaynağıyla karşı
 license: CC-BY-4.0 (metin), MIT (scripts/)
 compatibility: Betik için Python 3.9 ya da üstü gerekir, ağ erişimi gerekmez. Betik çalıştırılamazsa beceri yalnız okuyarak uygulanabilir.
 metadata:
-  version: "0.6.0"
+  version: "0.7.0"
 ---
 
 # İngilizceden Türkçeye çeviride tashih
@@ -18,7 +18,7 @@ Var olan çeviriyi denetle, yeniden çevirme. Az ama kesin bulgu, uzun bir öner
 3. Her bulguya dayanak göster: kaynak cümle, TDK, kurumun kendi kullanımı ya da projenin kararı.
 4. Kaynak yoksa anlam hatası hükmü verme. “Türkçede belirsiz” de, “çeviri yanlış” deme.
 5. Kaynağın kendi hatasını çeviri hatası sayma, ayrı listele.
-6. Yazımı ve özel adı bellekten düzeltme. Doğrulayamadığını soru olarak bırak.
+6. Yazımı ve özel adı bellekten düzeltme. Yazım önerisinden önce sözlüğe bak ve baktığın günü yaz, `tr-yazim` kuruluysa onun sorgusunu kullan. Bakamadığını “doğrulanamadı” diye bırak.
 7. Metindeki sözcüğü tek başına yasaklama. Aynı sözcük bir yerde hata, başka yerde doğrudur.
 8. Bilgi ekleme, kesinliği değiştirme. Kaynakta olmayan sayı, ad, tarih ya da neden yazma. Eksik görünen bilgiyi tamamlama, sor.
 9. Onay almadan dosyayı değiştirme. Önce raporu ver.
@@ -33,7 +33,7 @@ Kullanıcı söylemediyse “tam denetim” uygula ve hangisini uyguladığını
 | Tam denetim | Aşağıdaki akışın tamamı | Yeniden çeviri |
 | Uygulama | Onaylanan öneriler dosyaya işlenir, sonra değişmezlik denetimi koşulur | Onaylanmamış değişiklik |
 
-Yalnız anlam denetimi isteniyorsa ve kuruluysa `en-tr-sadakat`, yalnız noktalama isteniyorsa `tr-noktalama` becerisini kullan.
+Yalnız anlam denetimi isteniyorsa ve kuruluysa `en-tr-sadakat`, yalnız yazım isteniyorsa `tr-yazim`, yalnız noktalama isteniyorsa `tr-noktalama` becerisini kullan.
 
 ## Akış
 

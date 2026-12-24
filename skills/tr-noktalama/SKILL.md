@@ -4,12 +4,12 @@ description: Türkçe metnin noktalamasını TDK kurallarına ve projenin kendi 
 license: CC-BY-4.0 (metin), MIT (scripts/)
 compatibility: Betik için Python 3.9 ya da üstü gerekir, ağ erişimi gerekmez. Betik çalıştırılamazsa beceri yalnız okuyarak uygulanabilir.
 metadata:
-  version: "0.6.0"
+  version: "0.7.0"
 ---
 
 # Türkçede noktalama denetimi
 
-Yalnız noktalamaya bak. Sözcük, üslup ve anlam önerisi yazma, gördüğün ağır bir hatayı ayrı listele.
+Yalnız noktalamaya bak. Yazım (`tr-yazim`), üslup ve anlam önerisi yazma, gördüğün ağır bir hatayı ayrı listele.
 
 ## Bağlayıcı kurallar
 

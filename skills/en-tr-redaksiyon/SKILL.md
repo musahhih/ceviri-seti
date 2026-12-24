@@ -4,7 +4,7 @@ description: Doğru ama çeviri kokan Türkçe metni İngilizce kaynağına baka
 license: CC-BY-4.0 (metin ve tablolar), MIT (scripts/)
 compatibility: Betik için Python 3.9 ya da üstü gerekir, ağ erişimi gerekmez. Betik çalıştırılamazsa beceri yalnız okuyarak uygulanabilir.
 metadata:
-  version: "0.6.0"
+  version: "0.7.0"
 ---
 
 # İngilizceden Türkçeye çeviride redaksiyon
@@ -51,7 +51,7 @@ Bölüm bölüm, 30-40 paragraflık parçalarla çalış.
    Betik harfî çevrilmiş deyimleri ve İngilizceden geri çevrilmiş yerleşik adları sorar. Tablolar: [deyimler.csv](references/deyimler.csv), [yerlesik-adlar.csv](references/yerlesik-adlar.csv). İslam ilimleri metninde `--baglam islam` ekle.
 3. **Birleşimleri oku.** Yan yana gelen iki sözcük Türkçede birlikte kullanılıyor mu, yoksa İngilizce bir birleşimin parçaları mı?
 4. **Cümle kuruluşuna bak:** [ceviri-izleri.md](references/ceviri-izleri.md).
-5. **Yeniden kur.** En küçük değişiklikle çözülüyorsa orada dur.
+5. **Yeniden kur.** En küçük değişiklikle çözülüyorsa orada dur. Kaynaktaki sözcüğün anlamından ya da Türkçe karşılığın o anlama geldiğinden emin değilsen sözlüğe bak, `tr-yazim` kuruluysa [hangi soruda hangi sözlük](../tr-yazim/references/hangi-sozluk.md) tablosunu izle.
 6. **Kaynağa dön.** Her yeni cümle için sor: Kim yaptı, ne kadar kesin, olumsuzluk ve sayı aynı mı, bir şey eklendi ya da düştü mü? Geçemeyen öneriyi geri çek.
 7. **Kaynaksız oku.** Yeni cümlede sözcük yinelemesi, bozulan bağ ya da ton farkı var mı?
 

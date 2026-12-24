@@ -1,10 +1,10 @@
 # Musahhih: İngilizceden Türkçeye çeviriyi yayına hazırlama seti
 
-Çevrilmiş metni kaynağıyla denetleyip yayına hazırlamak için yedi yapay zekâ becerisi, bir hata kalıpları kataloğu ve bir rehber. Kalıpların çoğu, gerçek kitapların yayına hazırlanmasında kabul ve reddedilen düzeltmelerden damıtıldı.
+Çevrilmiş metni kaynağıyla denetleyip yayına hazırlamak için sekiz yapay zekâ becerisi, bir hata kalıpları kataloğu ve bir rehber. Kalıpların çoğu, gerçek kitapların yayına hazırlanmasında kabul ve reddedilen düzeltmelerden damıtıldı.
 
-*English: seven agent skills (revision, accuracy check, proofreading, punctuation, footnotes and index, decision log, learning from accepted and rejected edits) for preparing English-to-Turkish translations for publication, and a machine-readable catalogue of 53 recurring English-to-Turkish translation errors, each with an original example, a reason, a check question and, where useful, a "leave it alone" counterexample. The content is in Turkish.*
+*English: eight agent skills (revision, accuracy check, proofreading, spelling with dictionary lookup, punctuation, footnotes and index, decision log, learning from accepted and rejected edits) for preparing English-to-Turkish translations for publication, and a machine-readable catalogue of 53 recurring English-to-Turkish translation errors, each with an original example, a reason, a check question and, where useful, a "leave it alone" counterexample. The content is in Turkish.*
 
-> Sürüm 0.6.0, taslak. Yalnız tashih becerisiyle küçük bir ön deneme yapıldı, bkz. [Sınırlar](#sınırlar).
+> Sürüm 0.7.0, taslak. Yalnız tashih becerisiyle küçük bir ön deneme yapıldı, bkz. [Sınırlar](#sınırlar).
 
 ## İçindekiler
 
@@ -13,6 +13,7 @@
 | [en-tr-redaksiyon](skills/en-tr-redaksiyon/SKILL.md) | Doğru ama çeviri kokan cümleyi kaynağa bakarak yeniden kurar |
 | [en-tr-tashih](skills/en-tr-tashih/SKILL.md) | Son okuma: yanlış anlam, oturmayan eşdizim, çeviri kokusu, yazım |
 | [en-tr-sadakat](skills/en-tr-sadakat/SKILL.md) | Yalnız anlam: atlama, ekleme, sayı, olumsuzluk, kesinlik |
+| [tr-yazim](skills/tr-yazim/SKILL.md) | Yazım kararında belleğe değil sözlüğe bakar: TDK’ye sorar, dayanağı tarihiyle kaydeder, bulamadığında “doğrulanamadı” der |
 | [tr-noktalama](skills/tr-noktalama/SKILL.md) | İngilizceden kalan virgül, tırnak, çizgi ve sayı biçimlerini bulur, kuralıyla gösterir |
 | [dipnot-dizin](skills/dipnot-dizin/SKILL.md) | Eksik not, bozuk gönderme, dizin sırası ve sayfa numaraları |
 | [karar-dosyasi](skills/karar-dosyasi/SKILL.md) | Terim ve yazım kararlarını, bölüm durumunu oturumlar arasında taşır |
@@ -38,7 +39,7 @@ Beceriler açık [Agent Skills](https://agentskills.io/specification) biçiminde
 - **Agent Skills destekleyen başka bir araç:** Aynı klasörleri o aracın beceri klasörüne kopyalayın. Yolu aracın belgelerinde yazar.
 - **ChatGPT ve beceri klasörü olmayan sohbet araçları:** İlgili `SKILL.md` dosyasını ve onun bağladığı `references/` dosyalarını sohbete veya proje bilgisine ekleyin. Betikler çalışmaz, geri kalanı okuyarak uygulanır.
 
-Betikler yalnız Python 3.9 ya da üstünü ister, ağa bağlanmaz ve metni değiştirmez.
+Betikler yalnız Python 3.9 ya da üstünü ister ve metni değiştirmez. Biri dışında hiçbiri ağa bağlanmaz: `sozluk_sor.py`, verdiğiniz sözcükleri TDK’nin sözlük sitesine sorar. Metin göndermez.
 
 ## Temel ilke
 
@@ -82,11 +83,12 @@ Bir sözcük tek başına hata değildir. Bu yüzden katalog sözcük yasaklamaz
 
 ## Sınırlar
 
-- **Yararı kanıtlanmadı.** Tashih dışındaki altı beceri hiç ölçülmedi, yalnız betikleri sınandı. Tashih için 24 cümlelik bir ön deneme var: güçlü bir model 14 kusurdan becerisiz 12-13, beceriyle 14 yakaladı. Set kolay ve katalogla aynı kalıplardan kurulu olduğu için bu yalnız bir ilk işarettir. Ayrıntı [olcum](olcum/README.md) klasöründe.
+- **Yararı kanıtlanmadı.** Tashih dışındaki yedi beceri hiç ölçülmedi, yalnız betikleri sınandı. Tashih için 24 cümlelik bir ön deneme var: güçlü bir model 14 kusurdan becerisiz 12-13, beceriyle 14 yakaladı. Set kolay ve katalogla aynı kalıplardan kurulu olduğu için bu yalnız bir ilk işarettir. Ayrıntı [olcum](olcum/README.md) klasöründe.
 - **Her kalıp yapay zekâya özgü değil.** `koken` alanı bunu söyler: `llm` (yapay zekâ çevirisi olduğu kayıtlı metin), `karisik` (yapay zekâ ve insan emeği ayrılamıyor), `insan` (insan çevirisi), `bilinmiyor` (kayıt yok), `derleme` (çalışma kataloğundan, tek bir düzeltmeye bağlanmıyor).
 - **Örnekler yapaydır.** Kitap cümlesi kullanılmadı, hepsi bu set için yazıldı.
 - **Tek editörün kararlarıdır.** Ağırlık kurgu dışı metindedir: tarih, siyaset, düşünce. Edebî çeviride eşik farklı olabilir.
 - **Ad tablosu bir başlangıçtır.** Yazımlar işaretsiz ve yaygın biçimlerdir. Kitabınız başka bir otoriteyi izliyorsa onun yazımını kullanın.
+- **Sözlük sorgusu TDK sitesine bağlıdır.** Kullanılan adres belgelenmiş bir hizmet değildir, değişebilir ya da kapanabilir. O zaman beceri sözlüğe tarayıcıdan bakılmasını ister.
 - **Betikler kaba süzgeçtir.** Yanlış alarm verir, yapısal kalıpları ve özel adları görmez. Çıktılarını doğrudan bul-değiştire vermeyin.
 
 ## Bu setin yapmadıkları
@@ -96,7 +98,7 @@ Aşağıdaki işler için başkalarının hazırladığı açık projeler var. B
 | İhtiyaç | Proje |
 |---|---|
 | Yapay zekâ üslubunu sıfırdan yazılmış Türkçe metinden temizlemek | [turkish-anti-ai-skill](https://github.com/yucezerey/turkish-anti-ai-skill), [turkish-native](https://github.com/oguzhankayan/turkish-native) |
-| TDK yazım kurallarını sorgulamak | [yazim-kilavuzu-skill](https://github.com/hasanimer/yazim-kilavuzu-skill) |
+| TDK yazım kurallarının tam metnini ve dizinini bilgisayara indirip çevrimdışı sorgulamak | [yazim-kilavuzu-skill](https://github.com/hasanimer/yazim-kilavuzu-skill) |
 | Kitabı baştan sona çevirmek | [translate-book](https://github.com/deusyu/translate-book) |
 
 Çalışma biçimleri, değişmezlik denetimi ve kör kıyas yöntemi tasarlanırken bu projelerden ve [proofread](https://github.com/kikearciniegas/proofread), [copy-editor](https://github.com/mkolew/copy-editor), [editorial-skills](https://github.com/brycehamrick/editorial-skills) projelerinden fikir alındı. Metin ve kod alınmadı.
