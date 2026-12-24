@@ -31,9 +31,11 @@
 
 Beceriler açık [Agent Skills](https://agentskills.io/specification) biçimindedir. Her biri tek başına da çalışır.
 
+- **Antigravity:** Depo kökündeki `plugin.json` eklenti olarak, `.agents/skills.json` ise bu çalışma alanında beceri keşfi için kullanılır. Tüm projelerde eklenti olarak kullanmak için depoyu `~/.gemini/config/plugins/musahhih` altına, tek bir proje için `.agents/plugins/musahhih` altına alabilirsiniz.
 - **Claude Code:** `skills` içindeki klasörleri `~/.claude/skills/` altına kopyalayın.
+- **Gemini CLI, Cursor ve benzeri kodlama araçları:** Depo kökündeki [AGENTS.md](AGENTS.md), [GEMINI.md](GEMINI.md) ve [.cursor/rules/musahhih.mdc](.cursor/rules/musahhih.mdc) yönlendirme dosyaları aracı doğrudan `skills/` altındaki `SKILL.md` dosyalarına gönderir. Gemini CLI'da becerileri başka bir projede kullanmak için `skills` içindeki klasörleri o projenin `.agents/skills/` klasörüne kopyalayın.
 - **Agent Skills destekleyen başka bir araç:** Aynı klasörleri o aracın beceri klasörüne kopyalayın. Yolu aracın belgelerinde yazar.
-- **Beceri desteklemeyen sohbet aracı:** İlgili `SKILL.md` dosyasını ve `references` klasöründekileri sohbete ekleyin. Betikler çalışmaz, geri kalanı okuyarak uygulanır.
+- **ChatGPT ve beceri klasörü olmayan sohbet araçları:** İlgili `SKILL.md` dosyasını ve onun bağladığı `references/` dosyalarını sohbete veya proje bilgisine ekleyin. Betikler çalışmaz, geri kalanı okuyarak uygulanır.
 
 Betikler yalnız Python 3.9 ya da üstünü ister, ağa bağlanmaz ve metni değiştirmez.
 
