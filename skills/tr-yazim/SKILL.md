@@ -4,7 +4,7 @@ description: Türkçe metnin yazımını TDK kurallarına göre denetler ve kara
 license: CC-BY-4.0 (metin), MIT (scripts/)
 compatibility: Betikler için Python 3.9 ya da üstü gerekir. sozluk_sor.py sozluk.gov.tr adresine bağlanır, yazim_tara.py bağlanmaz. Betik çalıştırılamazsa sözlüğe tarayıcıdan ya da kullanıcı eliyle bakılır.
 metadata:
-  version: "0.8.0"
+  version: "0.8.1"
 ---
 
 # Türkçede yazım denetimi ve sözlüğe danışma

@@ -6,7 +6,7 @@ Girdi   : .txt ya da .docx. Hizalama gerekmez, iki dosya da kitabın aynı kısm
 Çıktı   : satır başına bir JSON aday. “tur” alanı:
           yayilma  kalıp çeviride, kaynaktaki karşılıklarının toplamından belirgin biçimde çok
           kume     aynı kalıp birkaç paragraf içinde yineleniyor
-          zincir   bir cümlede üst üste binmiş -diği, -eceği, -mesi yapıları
+          zincir   uzun cümlede üst üste binmiş -diği, -eceği, -mesi, -mek yapıları. “puan” ağırlığıdır
           edilgen  art arda edilgen yüklemle biten cümleler
           uzak     uzun cümlede okur tek yüklemi sona kadar bekliyor
 Aday bulgu değildir. Her yer kaynakla okunur, toplu değiştirme yapılmaz.
@@ -63,15 +63,17 @@ KALIPLAR = {
 EN_AZ = 10       # çeviride bundan az geçen kalıp yayılmış sayılmaz
 KAT = 1.5        # çeviri sayısı, kaynaktaki karşılıkların toplamının en az bu katı
 KUME_ADET, KUME_ARALIK = 5, 5  # bu kadar geçiş, bu kadar paragraf içinde
-ZINCIR, EDILGEN, UZAK = 5, 3, 40
+EDILGEN, UZAK = 3, 35
+ZINCIR, ZINCIR_PUAN = 3, 7  # en az yapı ve en az puan: sözcük/10 + yapı + virgül/2
 
 SOZCUK = re.compile(r"[^\W\d_]+(?:['’][^\W\d_]+)?")
 CUMLE = re.compile(r"(?<=[.!?…])[”’\"')\]]*\d*\s+(?=[“‘\"'(\[]?[A-ZÇĞİÖŞÜÂÎÛ])|"
                    r"(?<=[^\W\d_]\.)\s+(?=\d{4}\D)|(?<=[)”]\.)\s+(?=\d{4}\D)")
 AD_FIIL = re.compile(
-    r"\w{2,}(?:[dt][ıiuü]ğ[ıiuü]\w*|[ae]c[ae]ğ[ıi]\w*|m[ae](?:s[ıi]|l[ae]r[ıi])\w*)")
+    r"\w{2,}(?:[dt][ıiuü]ğ[ıiuü]\w*|[ae]c[ae]ğ[ıi]\w*|m[ae](?:s[ıi]|l[ae]r[ıi])\w*|m[ae]k(?:t[ae]n?|s[ıi]z[ıi]n)?)")
 AD_FIIL_DEGIL = re.compile(r"(?:kelime|mahkeme|tema|sinema|deneme|makine|mesele|cümle|dram|"
-                           r"program|gündem|görme|değme|elma|arma|firma|hurma|yazma)(?:s[ıi]|l[ae]r)")
+                           r"program|gündem|görme|değme|elma|arma|firma|hurma|yazma)(?:s[ıi]|l[ae]r)|"
+                           r"(?:ek|ye|e|par|ır|kay|bas|tok|çak)m[ae]k")
 EDILGEN_EK = re.compile(
     r"\w{2,}(?:[ıiuü]l|[aeıiuü]n|l[ae]n)(?:[ıiuü]r|m[ae]z|[ıiuü]yor(?:du)?|m[ae]kt[ae]d[ıi]r|"
     r"m[ıiuü]şt[ıiuü]r?|d[ıiuü]|m[ıiuü]ş|m[ae]l[ıi](?:d[ıi]r)?|[ae]bilir|[ae]c[ae]kt[ıi]r)")
@@ -131,8 +133,10 @@ def cumle_adaylari(paragraflar):
             if len(s) < 2:
                 continue
             zincir = [x for x in s if AD_FIIL.fullmatch(x) and not AD_FIIL_DEGIL.match(x)]
-            if len(zincir) >= ZINCIR:
-                yield {"tur": "zincir", "yer": yer, "adet": len(zincir), "cumle": c.strip()}
+            puan = len(s) / 10 + len(zincir) + c.count(",") / 2
+            if len(zincir) >= ZINCIR and puan >= ZINCIR_PUAN:
+                yield {"tur": "zincir", "yer": yer, "adet": len(zincir), "puan": round(puan, 1),
+                       "cumle": c.strip()}
             elif len(s) >= UZAK and not YUKLEM.search(kucult(c)):
                 yield {"tur": "uzak", "yer": yer, "adet": len(s), "cumle": c.strip()}
             if EDILGEN_EK.fullmatch(s[-1]) and not EDILGEN_DEGIL.match(s[-1]):

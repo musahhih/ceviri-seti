@@ -25,9 +25,9 @@ Hizalama gerekmez, ama iki dosya da kitabın aynı kısmını kapsamalıdır. Bi
 |---|---|---|
 | `yayilma` | Kaynaktaki karşılıklarından en az bir buçuk kat fazla geçen kalıp | `yer` listesindeki her geçiş kaynakla okunur |
 | `kume` | Beş paragraf içinde en az beş kez geçen kalıp | Kaynak da orada yineliyorsa ve okur takılmıyorsa geç |
-| `zincir` | Bir cümlede en az beş “-diği, -eceği, -mesi” yapısı | Bölmek ya da birini çekimli yüklem yapmak yetiyor mu? |
+| `zincir` | Bir cümlede en az üç “-diği, -eceği, -mesi, -mek” yapısı ve en az 7 puan (sözcük/10 + yapı + virgül/2) | Önce yüksek puanlılara bak. Bölmek ya da birini çekimli yüklem yapmak yetiyor mu? |
 | `edilgen` | Art arda en az üç edilgen yüklem | Kaynakta yapan belliyse etkene çevir |
-| `uzak` | En az kırk sözcükte tek yüklem | Okur özneyi yükleme kadar aklında tutabiliyor mu? |
+| `uzak` | En az otuz beş sözcükte tek yüklem | Okur özneyi yükleme kadar aklında tutabiliyor mu? |
 
 Eşikler tek bir akademik kitapta ayarlandı, genel ölçü değildir. Kısa ya da kurgu metinde değiştirmeniz gerekebilir. Betikteki kalıp listesi de başlangıçtır: metinde başka bir sözün yığıldığını görürsen aynı kıyası onun için elle yap.
 
