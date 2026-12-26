@@ -4,13 +4,13 @@
 
 *English: eight agent skills (revision, accuracy check, proofreading, spelling with dictionary lookup, punctuation, footnotes and index, decision log, learning from accepted and rejected edits) for preparing English-to-Turkish translations for publication, and a machine-readable catalogue of 53 recurring English-to-Turkish translation errors, each with an original example, a reason, a check question and, where useful, a "leave it alone" counterexample. The content is in Turkish.*
 
-> Sürüm 0.7.0, taslak. Yalnız tashih becerisiyle küçük bir ön deneme yapıldı, bkz. [Sınırlar](#sınırlar).
+> Sürüm 0.8.0, taslak. Yalnız tashih becerisiyle küçük bir ön deneme yapıldı, bkz. [Sınırlar](#sınırlar).
 
 ## İçindekiler
 
 | Bölüm | Ne işe yarar |
 |---|---|
-| [en-tr-redaksiyon](skills/en-tr-redaksiyon/SKILL.md) | Doğru ama çeviri kokan cümleyi kaynağa bakarak yeniden kurar |
+| [en-tr-redaksiyon](skills/en-tr-redaksiyon/SKILL.md) | Doğru ama çeviri kokan cümleyi kaynağa bakarak yeniden kurar, kitaba yayılmış kalıpları kaynakla kıyaslayıp seyreltir |
 | [en-tr-tashih](skills/en-tr-tashih/SKILL.md) | Son okuma: yanlış anlam, oturmayan eşdizim, çeviri kokusu, yazım |
 | [en-tr-sadakat](skills/en-tr-sadakat/SKILL.md) | Yalnız anlam: atlama, ekleme, sayı, olumsuzluk, kesinlik |
 | [tr-yazim](skills/tr-yazim/SKILL.md) | Yazım kararında belleğe değil sözlüğe bakar: TDK’ye sorar, dayanağı tarihiyle kaydeder, bulamadığında “doğrulanamadı” der |

@@ -8,6 +8,8 @@ Beceriler kuruluysa bunları olduğu gibi yazabilirsiniz. Kurulu değilse ilgili
 
 > Yalnız harfî çevrilmiş deyimleri ve yanlış yazılmış yerleşik adları bul.
 
+> Bütün bölümler bitti. Kitap genelinde kalıp seyreltme geçişini yap, önce sayım tablosunu göster.
+
 ## Tashih
 
 > Bu bölümü İngilizce kaynağıyla birlikte tashih et. Yalnız gerçek hataları yaz, dosyayı değiştirme.

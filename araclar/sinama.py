@@ -22,6 +22,7 @@ import noktalama_tara  # noqa: E402
 from sadakat_adaylari import birim_denetle, denetle  # noqa: E402
 import sozluk_sor  # noqa: E402
 import yazim_tara  # noqa: E402
+import yayilma_tara  # noqa: E402
 
 # (kaynak, çeviri, beklenen aday değerleri)
 SAYI = [
@@ -274,6 +275,34 @@ def yazim_sina():
     return hata
 
 
+def yayilma_sina():
+    """Yazarın yinelemesi aday olmamalı, çevirinin eklediği olmalı."""
+    hata = []
+    ceviri = [(str(i), "Söz konusu fırın bir tür ambardı.") for i in range(1, 61, 5)]
+    kaynak = "The bakery was a kind of barn. " * 11 + "The oven in question was cold."
+    aday = {a["kalip"]: (a["ceviri"], a["kaynak"], a["aday"])
+            for a in yayilma_tara.yayilma(ceviri, kaynak) if a["tur"] == "yayilma"}
+    if aday != {"söz konusu": (12, 1, True), "bir tür, bir çeşit": (12, 11, False)}:
+        hata.append(f"yayılma: {aday}")
+    if any(a.get("aday") for a in yayilma_tara.yayilma(ceviri, None)):
+        hata.append("yayılma: kaynaksız aday gösterdi")
+    sik = [(str(i), "Öte yandan un bitti.") for i in range(1, 6)]
+    if [a["adet"] for a in yayilma_tara.yayilma(sik, None)] != [5]:
+        hata.append("yayılma: küme bulunmadı")
+    dolgu = "eski " * 36
+    for metin, beklenen in (
+            ("Çırağın geldiğini, unun bittiğini, suyun kesileceğini, ustanın gitmesini ve "
+             "kapının kapanmasını anlattı.", ["zincir"]),
+            ("Un elendi. Hamur yoğrulur. Ekmek pişirilmiştir.", ["edilgen"]),
+            ("Usta ekmeği kullanır. Çırak öğrenir. Fırıncı düşünür.", []),
+            (f"Fırıncı, {dolgu}bir ocağın başında bekledi.", ["uzak"]),
+            (f"Fırıncı geldi, {dolgu}bir ocağın başında bekledi.", [])):
+        turler = [a["tur"] for a in yayilma_tara.cumle_adaylari([("1", metin)])]
+        if turler != beklenen:
+            hata.append(f"cümle: {metin[:50]}: {turler}")
+    return hata
+
+
 def main():
     hata = []
     for en, tr, beklenen in SAYI:
@@ -293,7 +322,7 @@ def main():
             hata.append(f"deyim/ad: {en} | {tr}: {tara(en, tr, tablo)}")
     if not tara("a consensus", "uzlaşı", tablo_oku(("islam",))):
         hata.append("deyim/ad: islam bağlamı açılmadı")
-    hata += not_sina() + dizin_sina() + dongu_sina() + noktalama_sina() + yazim_sina()
+    hata += not_sina() + dizin_sina() + dongu_sina() + noktalama_sina() + yazim_sina() + yayilma_sina()
 
     for md in KOK.rglob("*.md"):
         metin = md.read_text(encoding="utf-8")
@@ -309,7 +338,7 @@ def main():
         sys.exit("\n".join(hata))
     print(f"{len(SAYI)} sayı, {len(DEGISMEZ)} değişmezlik, {len(DEYIM_AD)} deyim ve ad örneği, "
           f"{len(noktalama_tara.KODLAR)} noktalama kuralı, {len(YAZIM)} yazım örneği, "
-          "sözlük sorgusu, not, dizin, karar döngüsü ve bağlantılar: sorun yok")
+          "sözlük sorgusu, kalıp yayılması, not, dizin, karar döngüsü ve bağlantılar: sorun yok")
 
 
 if __name__ == "__main__":

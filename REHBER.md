@@ -15,7 +15,7 @@ Bu rehber çevirmen ve editör içindir. Yapay zekâ bir kitabı kısa sürede �
 |---|---|---|---|
 | 1. Hazırlık | Kim için, hangi kurallarla? | [karar-dosyasi](skills/karar-dosyasi/SKILL.md) | Yazım, ad ve terim kuralları |
 | 2. Çeviri | | [Kısa istem](CEVIRMEN-ISTEMI.md) ya da kendi aracınız | Örnek bölümün onayı |
-| 3. Redaksiyon | Türkçe mi? | [en-tr-redaksiyon](skills/en-tr-redaksiyon/SKILL.md) | Cümle değişikliklerinin onayı |
+| 3. Redaksiyon | Türkçe mi? | [en-tr-redaksiyon](skills/en-tr-redaksiyon/SKILL.md) | Cümle değişikliklerinin onayı, sonda [kalıp seyreltme](skills/en-tr-redaksiyon/references/kalip-seyreltme.md) |
 | 4. Sadakat | Kaynağın dediğini diyor mu? | [en-tr-sadakat](skills/en-tr-sadakat/SKILL.md) | Bulguların düzeltilmesi |
 | 5. Tashih | Yanlış kaldı mı? | [en-tr-tashih](skills/en-tr-tashih/SKILL.md) | Önerilerin kabulü ya da reddi |
 | 6. Yazım ve noktalama | Yazım sözlüğe uyuyor mu, İngilizcenin noktalaması kalmış mı? | [tr-yazim](skills/tr-yazim/SKILL.md), [tr-noktalama](skills/tr-noktalama/SKILL.md) | Şapka, kesme, çizgi ve tırnak tercihleri |

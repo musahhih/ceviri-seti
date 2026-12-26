@@ -73,7 +73,7 @@ Bunların hiçbiri tek başına hata değildir ve insan çevirisinde de görül�
 - İmge Türkçede de çalışıyorsa düz anlatıma çevirme.
 
 ### Tek karşılığa yığılma
-Çok anlamlı bir İngilizce sözcük kitap boyunca hep aynı Türkçe sözcükle karşılanır: *figure* her yerde “figür”, *share* her yerde “paylaşmak”. Bölüm içinde fark edilmez, kitap genelinde say. Toplu değiştirme yapma, her geçişe kaynağıyla bak.
+Çok anlamlı bir İngilizce sözcük kitap boyunca hep aynı Türkçe sözcükle karşılanır: *figure* her yerde “figür”, *share* her yerde “paylaşmak”. Bölüm içinde fark edilmez, kitap genelinde say. Öbek kalıpları için [kalıp seyreltme](kalip-seyreltme.md) geçişine bak. Toplu değiştirme yapma, her geçişe kaynağıyla bak.
 
 ### Gereksiz “bir”
 - Kaynak: She was a good teacher and a patient listener.
