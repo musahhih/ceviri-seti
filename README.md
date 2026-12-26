@@ -4,7 +4,7 @@
 
 *English: eight agent skills (revision, accuracy check, proofreading, spelling with dictionary lookup, punctuation, footnotes and index, decision log, learning from accepted and rejected edits) for preparing English-to-Turkish translations for publication, and a machine-readable catalogue of 53 recurring English-to-Turkish translation errors, each with an original example, a reason, a check question and, where useful, a "leave it alone" counterexample. The content is in Turkish.*
 
-> Sürüm 0.8.1, taslak. Yalnız tashih becerisiyle küçük bir ön deneme yapıldı, bkz. [Sınırlar](#sınırlar).
+> Sürüm 0.9.0, taslak. Yalnız tashih becerisiyle küçük bir ön deneme yapıldı, bkz. [Sınırlar](#sınırlar).
 
 ## İçindekiler
 
@@ -67,8 +67,9 @@ Bir sözcük tek başına hata değildir. Bu yüzden katalog sözcük yasaklamaz
 | `id`, `sinif`, `baslik` | Kimlik ve sınıf (derece, esdizim, anlam, gonderim, bos-fiil, dizim, deyim-ad) |
 | `tetik_en`, `supheli_tr`, `haric_tr` | Düzenli ifadeler. `null` ise kalıp yalnız okuyarak bulunur |
 | `soru` | Modele ya da editöre sorulacak soru |
+| `kusur` | `yanlis`: anlam bozuluyor ya da Türkçede kurulmuyor. `mekanik`: mümkün ama ağır, tek geçişi kalabilir |
 | `ornek` | `en`, `kotu`, `iyi` |
-| `dokunma` | Benzer görünen ama doğru olan çeviri |
+| `dokunma` | Benzer görünen ama doğru olan çeviri ve `neden` doğru olduğu |
 | `gerekce`, `ilke` | Neden sorun olduğu ve başka cümlede de uygulanacak kural |
 | `koken` | Kalıbın nerede görüldüğü, aşağıya bakın |
 

@@ -4,7 +4,7 @@ description: İngilizceden Türkçeye çevrilmiş bir metni kaynağıyla karşı
 license: CC-BY-4.0 (metin), MIT (scripts/)
 compatibility: Betik için Python 3.9 ya da üstü gerekir, ağ erişimi gerekmez. Betik çalıştırılamazsa beceri yalnız okuyarak uygulanabilir.
 metadata:
-  version: "0.8.1"
+  version: "0.9.0"
 ---
 
 # İngilizceden Türkçeye çeviride tashih
@@ -65,7 +65,7 @@ Güven: kesin
 
 En küçük müdahaleyi öner: cümleyi değil, sorunlu sözü değiştir.
 
-- **Önem:** yüksek (olgu değişiyor), orta (ayrıntı kayboluyor ya da cümle yanlış anlaşılabiliyor), düşük (yalnız doğallık).
+- **Önem:** yüksek (olgu değişiyor), orta (ayrıntı kayboluyor ya da cümle yanlış anlaşılabiliyor), düşük (yalnız doğallık). İpucunun `kusur` alanı `mekanik` ise önem en çok düşüktür: çeviri yanlış değildir, metnin türüne uyuyorsa bırak.
 - **Güven:** kesin (dayanağı gösterilebiliyor), sorulacak (karar editörün). Emin olmadığını kesin diye yazma.
 
 ## Uygulama

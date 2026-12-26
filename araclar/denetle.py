@@ -24,8 +24,9 @@ GRUP = {
     "baglam-soylem": "C. Bağlam, söylem ve anlatım",
     "deyim-tarih": "D. Deyim, mecaz ve tarih terimleri",
 }
-ALANLAR = {"id", "durum", "grup", "sinif", "baslik", "tetik_en", "supheli_tr", "haric_tr", "soru",
+ALANLAR = {"id", "durum", "grup", "sinif", "kusur", "baslik", "tetik_en", "supheli_tr", "haric_tr", "soru",
            "ornek", "dokunma", "gerekce", "ilke", "koken"}
+KUSUR = {"yanlis": "Kötü", "mekanik": "Mekanik"}
 DURUM = {"aday", "onayli", "emekli"}
 KOKEN = {"llm", "karisik", "insan", "bilinmiyor", "derleme"}
 EN_COK_KALIP = 60  # dosya başına: uzun liste yanlış alarmı artırır
@@ -38,15 +39,17 @@ def alan_sina(k):
         return [f"{ad}: eksik ya da fazla alan: {sorted(set(k) ^ ALANLAR)}"]
     if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", ad):
         hata.append(f"{ad}: id yalnız küçük harf, rakam ve kısa çizgi içerebilir")
-    if k["durum"] not in DURUM or k["sinif"] not in SINIF or (
+    if k["durum"] not in DURUM or k["sinif"] not in SINIF or k["kusur"] not in KUSUR or (
             k["grup"] not in GRUP) or k["koken"] not in KOKEN:
-        hata.append(f"{ad}: bilinmeyen durum, grup, sınıf ya da köken")
+        hata.append(f"{ad}: bilinmeyen durum, grup, sınıf, kusur ya da köken")
     if bool(k["tetik_en"]) != bool(k["supheli_tr"]):
         hata.append(f"{ad}: tetik_en ve supheli_tr birlikte dolu ya da birlikte boş olmalı")
     if set(k["ornek"]) != {"en", "kotu", "iyi"} or not all(k["ornek"].values()):
         hata.append(f"{ad}: örnekte en, kotu ve iyi dolu olmalı")
     if not (k["soru"] and k["gerekce"] and k["ilke"]):
         hata.append(f"{ad}: soru, gerekçe ve ilke zorunlu")
+    if k["dokunma"] and set(k["dokunma"]) != {"en", "tr", "neden"}:
+        hata.append(f"{ad}: dokunma alanında en, tr ve neden olmalı")
     for m in [*k["ornek"].values(), *(k["dokunma"] or {}).values()]:
         if len(m.split()) > EN_COK_SOZCUK:
             hata.append(f"{ad}: örnek {EN_COK_SOZCUK} sözcüğü aşıyor")
@@ -101,17 +104,21 @@ def liste_yaz(katalog):
           "Bu dosya `hata-kaliplari.jsonl` dosyasından üretilir, elle değiştirmeyin.",
           "Bütün örnekler bu set için yazılmıştır, hiçbiri bir kitaptan alınmamıştır.", "",
           "“İyi” satırı tek doğru değildir, o cümleye uyan bir çözümdür. Başka cümlede ilkeyi uygulayın.",
+          "Başlıktaki okun sağında önerilen değil, **şüpheli** karşılık durur. O karşılık her yerde yanlış değildir.",
+          "“Kötü” anlamı bozan ya da Türkçede kurulmayan çeviridir. “Mekanik” olan yanlış değildir, ağır ya da "
+          "kaynağa yapışık kalır.",
           ""]
     for kod, ad in GRUP.items():
         md += [f"## {ad}", ""]
         for k in (k for k in katalog if k["grup"] == kod and k["durum"] != "emekli"):
             o = k["ornek"]
             md += [f"### {k['baslik']}", "",
-                   f"- Kaynak: {o['en']}", f"- Kötü: {o['kotu']}", f"- İyi: {o['iyi']}",
+                   f"- Kaynak: {o['en']}", f"- {KUSUR[k['kusur']]}: {o['kotu']}", f"- İyi: {o['iyi']}",
                    f"- Neden: {k['gerekce']}", f"- İlke: {k['ilke']}",
                    f"- Sorulacak: {k['soru']}"]
             if k["dokunma"]:
-                md.append(f"- Dokunma: {k['dokunma']['en']} → {k['dokunma']['tr']}")
+                d = k["dokunma"]
+                md.append(f"- Dokunma ({d['neden']}): {d['en']} → {d['tr']}")
             md += [f"- Durum: {'onaylı' if k['durum'] == 'onayli' else 'aday'} · "
                    f"Köken: {k['koken']} · id: `{k['id']}`", ""]
     (BECERI / "references" / "hata-kaliplari.md").write_text("\n".join(md), encoding="utf-8")

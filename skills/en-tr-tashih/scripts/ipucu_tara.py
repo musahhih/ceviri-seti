@@ -53,7 +53,8 @@ def tara(en, tr, katalog, en_cok=4):
             continue
         if k["haric_tr"] and re.search(k["haric_tr"], tr_k):
             continue
-        adaylar.append({"id": k["id"], "sinif": k["sinif"], "en": e.group(0),
+        adaylar.append({"id": k["id"], "sinif": k["sinif"],
+                        "kusur": k.get("kusur", "yanlis"), "en": e.group(0),
                         "tr": t.group(0), "soru": k["soru"]})
     adaylar.sort(key=lambda a: ONCELIK[a["sinif"]])
     return adaylar[:en_cok]

@@ -3,7 +3,7 @@ name: karar-dosyasi
 description: Kitap ya da uzun metin çevirisinde alınan terim, ad, yazım ve üslup kararlarını, bölüm durumunu ve açık soruları kalıcı dosyalarda tutar; yeni oturumun kaldığı yerden ve aynı kararlarla sürmesini sağlar. Keeps a decision log, term list and progress ledger for a long translation or editing project. Use when the user starts or resumes a book-length translation or editing job, records a term or style decision, or asks for karar dosyası, terim listesi or tutarlılık.
 license: CC-BY-4.0
 metadata:
-  version: "0.8.1"
+  version: "0.9.0"
 ---
 
 # Karar dosyası
